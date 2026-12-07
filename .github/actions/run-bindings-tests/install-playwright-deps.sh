@@ -51,7 +51,7 @@ fi
 echo "::group::Install system packages from the package mirror"
 # Start from an empty package cache, so only the packages downloaded now are kept for caching.
 sudo apt-get clean
-npx playwright install-deps $BROWSERS
+npx playwright install-deps --only-shell $BROWSERS
 echo "::endgroup::"
 
 # Where apt keeps downloaded packages (normally /var/cache/apt/archives/)
