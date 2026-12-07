@@ -91,6 +91,14 @@ describe('CSP Script Integrations', () => {
     expect(csp.CSPFoundation.shutdown()).toBe(true);
   });
 
+  it('Realtime engines own their script system', () => {
+    using onlineRealtimeEngine = csp.OnlineRealtimeEngine.create(multiplayerConnection, logSystem, eventBus);
+    using offlineRealtimeEngine = csp.OfflineRealtimeEngine.create(logSystem);
+
+    expect(onlineRealtimeEngine.getScriptSystem()).not.toBeNull();
+    expect(offlineRealtimeEngine.getScriptSystem()).not.toBeNull();
+  });
+
   it('Run Script', async () => {
     using profile = await makeTestUser(userSystem);
 
