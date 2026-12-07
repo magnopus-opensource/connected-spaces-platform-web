@@ -3,7 +3,6 @@ import type {
   MainModule,
   SystemsManager,
   UserSystem,
-  ScriptSystem,
   SpaceSystem,
   NetworkEventBus,
   MultiplayerConnection,
@@ -27,7 +26,6 @@ describe('CSP Script Integrations', () => {
   let csp: MainModule;
   let systemsManager: SystemsManager;
   let userSystem: UserSystem;
-  let scriptSystem: ScriptSystem;
   let spaceSystem: SpaceSystem;
   let eventBus: NetworkEventBus;
   let multiplayerConnection: MultiplayerConnection;
@@ -43,13 +41,6 @@ describe('CSP Script Integrations', () => {
       throw new Error('Could not get UserSystem');
     } else {
       userSystem = userSystemOrNull;
-    }
-
-    let scriptSystemOrNull = systemsManager.getScriptSystem();
-    if (scriptSystemOrNull === null) {
-      throw new Error('Could not get ScriptSystem');
-    } else {
-      scriptSystem = scriptSystemOrNull;
     }
 
     let spaceSystemOrNull = systemsManager.getSpaceSystem();
@@ -114,7 +105,6 @@ describe('CSP Script Integrations', () => {
       multiplayerConnection,
       logSystem,
       eventBus,
-      scriptSystem,
       newSpace,
       (success) => {
         scriptSystemReady = success;
@@ -185,7 +175,6 @@ describe('CSP Script Integrations', () => {
       multiplayerConnection,
       logSystem,
       eventBus,
-      scriptSystem,
       newSpace,
       (success) => {
         scriptSystemReady = success;
@@ -265,7 +254,6 @@ describe('CSP Script Integrations', () => {
       multiplayerConnection,
       logSystem,
       eventBus,
-      scriptSystem,
       newSpace,
       (success) => {
         scriptSystemReady = success;

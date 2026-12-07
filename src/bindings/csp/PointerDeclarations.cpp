@@ -16,11 +16,11 @@ EMSCRIPTEN_BINDINGS(CSPPointerDeclarations)
     emscripten::register_type<NetworkEventBusPointer>("NetworkEventBus | null");
     emscripten::register_type<OnlineRealtimeEnginePointer>("OnlineRealtimeEngine | null");
     emscripten::register_type<LogSystemPointer>("LogSystem | null");
+    emscripten::register_type<ScriptSystemPointer>("ScriptSystem | null");
 
     emscripten::register_type<UserSystemPointer>("UserSystem | null");
     emscripten::register_type<SpaceSystemPointer>("SpaceSystem | null");
     emscripten::register_type<AssetSystemPointer>("AssetSystem | null");
-    emscripten::register_type<ScriptSystemPointer>("ScriptSystem | null");
     emscripten::register_type<PointOfInterestSystemPointer>("PointOfInterestSystem | null");
     emscripten::register_type<AnchorSystemPointer>("AnchorSystem | null");
     emscripten::register_type<ApplicationSettingsSystemPointer>("ApplicationSettingsSystem | null");

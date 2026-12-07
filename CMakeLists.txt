@@ -21,7 +21,6 @@ add_executable(connected-spaces-platform-bindings
     src/bindings/csp/Common/LoginState.cpp
     src/bindings/csp/Common/CancellationToken.cpp
     src/bindings/csp/Common/NetworkEventData.cpp
-    src/bindings/csp/Common/Interfaces/IJSScriptRunner.cpp
     src/bindings/csp/Common/Interfaces/IRealtimeEngine.cpp
     src/bindings/csp/Common/Systems/Log/LogLevels.cpp
     src/bindings/csp/Common/Systems/Log/LogSystem.cpp
@@ -35,6 +34,7 @@ add_executable(connected-spaces-platform-bindings
     src/bindings/csp/Multiplayer/OnlineRealtimeEngine.cpp
     src/bindings/csp/Multiplayer/OfflineRealtimeEngine.cpp
     src/bindings/csp/Multiplayer/Script/EntityScript.cpp
+    src/bindings/csp/Multiplayer/Script/ScriptSystem.cpp
     src/bindings/csp/Multiplayer/Conversation/Conversation.cpp
     src/bindings/csp/Multiplayer/Components/BillBoardModeEnum.cpp
     src/bindings/csp/Multiplayer/Components/AIChatbotComponent.cpp
@@ -89,7 +89,6 @@ add_executable(connected-spaces-platform-bindings
     src/bindings/csp/Systems/Maintenance/MaintenanceSystem.cpp
     src/bindings/csp/Systems/Multiplayer/Scope.cpp
     src/bindings/csp/Systems/Multiplayer/ScopeLeader.cpp
-    src/bindings/csp/Systems/Script/ScriptSystem.cpp
     src/bindings/csp/Systems/Sequence/Sequence.cpp
     src/bindings/csp/Systems/Sequence/SequenceSystem.cpp
     src/bindings/csp/Systems/Settings/ApplicationSettings.cpp

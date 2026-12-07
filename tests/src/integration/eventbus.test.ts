@@ -8,7 +8,6 @@ import type {
   NetworkEventData,
   MultiplayerConnection,
   LogSystem,
-  ScriptSystem,
   ReplicatedValue,
   Vector3,
   ReplicatedValueType
@@ -31,7 +30,6 @@ describe('CSP EventBus Integrations', () => {
   let spaceSystem: SpaceSystem;
   let multiplayerConnection: MultiplayerConnection;
   let logSystem: LogSystem;
-  let scriptSystem: ScriptSystem;
 
   beforeAll(async () => {
     csp = await initCsp();
@@ -71,13 +69,6 @@ describe('CSP EventBus Integrations', () => {
       throw new Error('Could not get LogSystem');
     } else {
       logSystem = logSystemOrNull;
-    }
-
-    let scriptSystemOrNull = systemsManager.getScriptSystem();
-    if (scriptSystemOrNull === null) {
-      throw new Error('Could not get ScriptSystem');
-    } else {
-      scriptSystem = scriptSystemOrNull;
     }
 
     registerLogSystemCallback(csp);
@@ -150,7 +141,6 @@ describe('CSP EventBus Integrations', () => {
       multiplayerConnection,
       logSystem,
       eventBus,
-      scriptSystem,
       newSpace
     );
 

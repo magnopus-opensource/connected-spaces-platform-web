@@ -6,7 +6,6 @@ import type {
   MainModule,
   MultiplayerConnection,
   NetworkEventBus,
-  ScriptSystem,
   SpaceSystem,
   SystemsManager,
   UserSystem
@@ -33,7 +32,6 @@ describe('CSP Custom Material Integration Tests', () => {
   let spaceSystem: SpaceSystem;
   let multiplayerConnection: MultiplayerConnection;
   let logSystem: LogSystem;
-  let scriptSystem: ScriptSystem;
 
   beforeAll(async () => {
     csp = await initCsp();
@@ -80,13 +78,6 @@ describe('CSP Custom Material Integration Tests', () => {
       throw new Error('Could not get LogSystem');
     } else {
       logSystem = logSystemOrNull;
-    }
-
-    let scriptSystemOrNull = systemsManager.getScriptSystem();
-    if (scriptSystemOrNull === null) {
-      throw new Error('Could not get ScriptSystem');
-    } else {
-      scriptSystem = scriptSystemOrNull;
     }
 
     registerLogSystemCallback(csp);
@@ -288,15 +279,7 @@ describe('CSP Custom Material Integration Tests', () => {
     // Create and enter a test space
     using space = await createTestSpace(csp, spaceSystem);
 
-    using realtimeEngine = await enterOnlineSpace(
-      csp,
-      spaceSystem,
-      multiplayerConnection,
-      logSystem,
-      eventBus,
-      scriptSystem,
-      space
-    );
+    using realtimeEngine = await enterOnlineSpace(csp, spaceSystem, multiplayerConnection, logSystem, eventBus, space);
 
     // ------ Listen for material update events ------
 

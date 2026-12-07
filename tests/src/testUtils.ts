@@ -8,7 +8,6 @@ import {
   NetworkEventBus,
   OnlineRealtimeEngine,
   Profile,
-  ScriptSystem,
   Space,
   SpaceSystem,
   UserSystem
@@ -270,12 +269,11 @@ export async function enterOnlineSpace(
   multiplayerConnection: MultiplayerConnection,
   logSystem: LogSystem,
   eventBus: NetworkEventBus,
-  scriptSystem: ScriptSystem,
   space: Space,
   scriptLeaderReadyCallback?: (success: boolean) => void
 ): Promise<OnlineRealtimeEngine> {
   try {
-    let realtimeEngine = csp.OnlineRealtimeEngine.create(multiplayerConnection, logSystem, eventBus, scriptSystem);
+    let realtimeEngine = csp.OnlineRealtimeEngine.create(multiplayerConnection, logSystem, eventBus);
     realtimeEngine.setEntityFetchCompleteCallback((entityCount: number) => {});
     using enterResult = await spaceSystem.enterSpace(space.id, realtimeEngine);
     expect(enterResult.resultCode).toBe(csp.EResultCode.Success);

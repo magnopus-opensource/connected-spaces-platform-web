@@ -12,6 +12,7 @@
 #include "CSP/Common/Optional.h"
 #include "CSP/Common/SharedEnums.h"
 #include "CSP/Common/String.h"
+#include "CSP/Multiplayer/Script/ScriptSystem.h"
 #include "CSP/Multiplayer/SpaceEntity.h"
 #include "CSP/Multiplayer/SpaceTransform.h"
 
@@ -30,6 +31,9 @@ EMSCRIPTEN_BINDINGS(CSPRealtimeEngine)
         .property("numEntities", &csp::common::IRealtimeEngine::GetNumEntities)
         .property("numAvatars", &csp::common::IRealtimeEngine::GetNumAvatars)
         .property("numObjects", &csp::common::IRealtimeEngine::GetNumObjects)
+        .function(
+            "getScriptSystem",
+            +[](const csp::common::IRealtimeEngine& self) { return bindings::utils::NonOwningVal<ScriptSystemPointer>(self.GetScriptSystem()); })
         .function(
             "setEntityFetchCompleteCallback(callback)",
             +[](csp::common::IRealtimeEngine& self, EntityFetchCompleteCallback callback) { self.SetEntityFetchCompleteCallback(ToNativeCallback(callback)); })

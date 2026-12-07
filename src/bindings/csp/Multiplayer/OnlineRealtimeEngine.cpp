@@ -2,7 +2,6 @@
 #include "../../containers/String.h"
 #include "../CallbackDeclarations.h"
 
-#include "CSP/Common/Interfaces/IJSScriptRunner.h"
 #include "CSP/Common/Interfaces/IRealtimeEngine.h"
 #include "CSP/Common/List.h"
 #include "CSP/Common/String.h"
@@ -19,17 +18,16 @@ EMSCRIPTEN_BINDINGS(CSPOnlineRealtimeEngine)
 {
     emscripten::class_<csp::multiplayer::OnlineRealtimeEngine, emscripten::base<csp::common::IRealtimeEngine>>("OnlineRealtimeEngine")
         .class_function(
-            "create(multiplayerConnection, logSystem, networkEventBus, remoteScriptRunner)",
-            +[](csp::multiplayer::MultiplayerConnection& multiplayerConnection, csp::common::LogSystem& logSystem, csp::multiplayer::NetworkEventBus& networkEventBus,
-                 csp::common::IJSScriptRunner& remoteScriptRunner) {
-                return new csp::multiplayer::OnlineRealtimeEngine(multiplayerConnection, logSystem, networkEventBus, remoteScriptRunner);
+            "create(multiplayerConnection, logSystem, networkEventBus)",
+            +[](csp::multiplayer::MultiplayerConnection& multiplayerConnection, csp::common::LogSystem& logSystem, csp::multiplayer::NetworkEventBus& networkEventBus) {
+                return new csp::multiplayer::OnlineRealtimeEngine(multiplayerConnection, logSystem, networkEventBus);
             },
             emscripten::allow_raw_pointers(), emscripten::nonnull<emscripten::ret_val>())
         .class_function(
-            "createWithJsonSchemas(multiplayerConnection, logSystem, networkEventBus, remoteScriptRunner, jsonSchemas)",
+            "createWithJsonSchemas(multiplayerConnection, logSystem, networkEventBus, jsonSchemas)",
             +[](csp::multiplayer::MultiplayerConnection& multiplayerConnection, csp::common::LogSystem& logSystem, csp::multiplayer::NetworkEventBus& networkEventBus,
-                 csp::common::IJSScriptRunner& remoteScriptRunner, const csp::common::List<csp::common::String>& jsonSchemas) {
-                return new csp::multiplayer::OnlineRealtimeEngine(multiplayerConnection, logSystem, networkEventBus, remoteScriptRunner, jsonSchemas);
+                 const csp::common::List<csp::common::String>& jsonSchemas) {
+                return new csp::multiplayer::OnlineRealtimeEngine(multiplayerConnection, logSystem, networkEventBus, jsonSchemas);
             },
             emscripten::allow_raw_pointers(), emscripten::nonnull<emscripten::ret_val>())
         .property("isLeaderElectionEnabled", &csp::multiplayer::OnlineRealtimeEngine::IsLeaderElectionEnabled)

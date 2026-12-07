@@ -10,7 +10,6 @@
 #include "CSP/Systems/GraphQL/GraphQLSystem.h"
 #include "CSP/Systems/HotspotSequence/HotspotSequenceSystem.h"
 #include "CSP/Systems/Maintenance/MaintenanceSystem.h"
-#include "CSP/Systems/Script/ScriptSystem.h"
 #include "CSP/Systems/Sequence/SequenceSystem.h"
 #include "CSP/Systems/Settings/ApplicationSettingsSystem.h"
 #include "CSP/Systems/Settings/SettingsSystem.h"
@@ -40,8 +39,6 @@ EMSCRIPTEN_BINDINGS(CSPSystemsManager)
             "getSpaceSystem", +[](csp::systems::SystemsManager& self) { return bindings::utils::NonOwningVal<SpaceSystemPointer>(self.GetSpaceSystem()); })
         .function(
             "getAssetSystem", +[](csp::systems::SystemsManager& self) { return bindings::utils::NonOwningVal<AssetSystemPointer>(self.GetAssetSystem()); })
-        .function(
-            "getScriptSystem", +[](csp::systems::SystemsManager& self) { return bindings::utils::NonOwningVal<ScriptSystemPointer>(self.GetScriptSystem()); })
         .function(
             "getPointOfInterestSystem",
             +[](csp::systems::SystemsManager& self) { return bindings::utils::NonOwningVal<PointOfInterestSystemPointer>(self.GetPointOfInterestSystem()); })

@@ -4,7 +4,6 @@ import type {
   MainModule,
   MultiplayerConnection,
   NetworkEventBus,
-  ScriptSystem,
   SpaceSystem,
   UserSystem
 } from 'connected-spaces-platform-bindings';
@@ -23,7 +22,6 @@ describe('CSP Space Integration Tests', () => {
   let spaceSystem: SpaceSystem;
   let userSystem: UserSystem;
   let logSystem: LogSystem;
-  let scriptSystem: ScriptSystem;
   let multiplayerConnection: MultiplayerConnection;
   let eventBus: NetworkEventBus;
 
@@ -51,13 +49,6 @@ describe('CSP Space Integration Tests', () => {
       throw new Error('Could not get LogSystem');
     } else {
       logSystem = logSystemOrNull;
-    }
-
-    let scriptSystemOrNull = systemsManager.getScriptSystem();
-    if (scriptSystemOrNull === null) {
-      throw new Error('Could not get ScriptSystem');
-    } else {
-      scriptSystem = scriptSystemOrNull;
     }
 
     let multiplayerConnectionOrNull = systemsManager.getMultiplayerConnection();
@@ -240,7 +231,7 @@ describe('CSP Space Integration Tests', () => {
 
     // ------ Enter the space ------
 
-    using realtimeEngine = csp.OnlineRealtimeEngine.create(multiplayerConnection, logSystem, eventBus, scriptSystem);
+    using realtimeEngine = csp.OnlineRealtimeEngine.create(multiplayerConnection, logSystem, eventBus);
 
     realtimeEngine.setEntityFetchCompleteCallback((entityCount: number) => {
       // Do nothing for now

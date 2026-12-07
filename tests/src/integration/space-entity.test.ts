@@ -9,7 +9,6 @@ import type {
   MainModule,
   MultiplayerConnection,
   NetworkEventBus,
-  ScriptSystem,
   SpaceSystem,
   SpaceTransform,
   UserSystem
@@ -30,7 +29,6 @@ describe('CSP Space Entity Integration Tests', () => {
   let spaceSystem: SpaceSystem;
   let userSystem: UserSystem;
   let logSystem: LogSystem;
-  let scriptSystem: ScriptSystem;
   let multiplayerConnection: MultiplayerConnection;
   let eventBus: NetworkEventBus;
 
@@ -58,13 +56,6 @@ describe('CSP Space Entity Integration Tests', () => {
       throw new Error('Could not get LogSystem');
     } else {
       logSystem = logSystemOrNull;
-    }
-
-    let scriptSystemOrNull = systemsManager.getScriptSystem();
-    if (scriptSystemOrNull === null) {
-      throw new Error('Could not get ScriptSystem');
-    } else {
-      scriptSystem = scriptSystemOrNull;
     }
 
     let multiplayerConnectionOrNull = systemsManager.getMultiplayerConnection();
@@ -111,15 +102,7 @@ describe('CSP Space Entity Integration Tests', () => {
 
     //Enter the test space
 
-    using realtimeEngine = await enterOnlineSpace(
-      csp,
-      spaceSystem,
-      multiplayerConnection,
-      logSystem,
-      eventBus,
-      scriptSystem,
-      space
-    );
+    using realtimeEngine = await enterOnlineSpace(csp, spaceSystem, multiplayerConnection, logSystem, eventBus, space);
 
     // ------ Create an avatar ------
 
@@ -192,15 +175,7 @@ describe('CSP Space Entity Integration Tests', () => {
 
     //Enter the test space
 
-    using realtimeEngine = await enterOnlineSpace(
-      csp,
-      spaceSystem,
-      multiplayerConnection,
-      logSystem,
-      eventBus,
-      scriptSystem,
-      space
-    );
+    using realtimeEngine = await enterOnlineSpace(csp, spaceSystem, multiplayerConnection, logSystem, eventBus, space);
 
     // ------ Create an entity ------
 
@@ -251,15 +226,7 @@ describe('CSP Space Entity Integration Tests', () => {
 
     //Enter the test space
 
-    using realtimeEngine = await enterOnlineSpace(
-      csp,
-      spaceSystem,
-      multiplayerConnection,
-      logSystem,
-      eventBus,
-      scriptSystem,
-      space
-    );
+    using realtimeEngine = await enterOnlineSpace(csp, spaceSystem, multiplayerConnection, logSystem, eventBus, space);
 
     // ------ Create an entity with components ------
 
@@ -367,15 +334,7 @@ describe('CSP Space Entity Integration Tests', () => {
     // Create a test space and enter
     using space = await createTestSpace(csp, spaceSystem);
 
-    using realtimeEngine = await enterOnlineSpace(
-      csp,
-      spaceSystem,
-      multiplayerConnection,
-      logSystem,
-      eventBus,
-      scriptSystem,
-      space
-    );
+    using realtimeEngine = await enterOnlineSpace(csp, spaceSystem, multiplayerConnection, logSystem, eventBus, space);
 
     // ------ Create some entities ------
 
@@ -401,12 +360,7 @@ describe('CSP Space Entity Integration Tests', () => {
     let entityFetchCompleteCalled = false;
     let fetchedEntityCount = 0;
 
-    using spaceReentryRealtimeEngine = csp.OnlineRealtimeEngine.create(
-      multiplayerConnection,
-      logSystem,
-      eventBus,
-      scriptSystem
-    );
+    using spaceReentryRealtimeEngine = csp.OnlineRealtimeEngine.create(multiplayerConnection, logSystem, eventBus);
 
     spaceReentryRealtimeEngine.setEntityFetchCompleteCallback((entityCount: number) => {
       entityFetchCompleteCalled = true;
@@ -442,15 +396,7 @@ describe('CSP Space Entity Integration Tests', () => {
     // Create a test space and enter
     using space = await createTestSpace(csp, spaceSystem);
 
-    using realtimeEngine = await enterOnlineSpace(
-      csp,
-      spaceSystem,
-      multiplayerConnection,
-      logSystem,
-      eventBus,
-      scriptSystem,
-      space
-    );
+    using realtimeEngine = await enterOnlineSpace(csp, spaceSystem, multiplayerConnection, logSystem, eventBus, space);
 
     // ------ Set the remote entity created callback ------
 
@@ -508,15 +454,7 @@ describe('CSP Space Entity Integration Tests', () => {
     // Create a test space and enter
     using space = await createTestSpace(csp, spaceSystem);
 
-    using realtimeEngine = await enterOnlineSpace(
-      csp,
-      spaceSystem,
-      multiplayerConnection,
-      logSystem,
-      eventBus,
-      scriptSystem,
-      space
-    );
+    using realtimeEngine = await enterOnlineSpace(csp, spaceSystem, multiplayerConnection, logSystem, eventBus, space);
 
     realtimeEngine.entityPatchRateLimitEnabled = false;
 
@@ -535,8 +473,7 @@ describe('CSP Space Entity Integration Tests', () => {
 
     let entityUpdatedCalled = false;
     let receivedEntityUpdate:
-      | { name: string; updateFlags: number; position: { x: number; y: number; z: number } }
-      | undefined;
+      { name: string; updateFlags: number; position: { x: number; y: number; z: number } } | undefined;
 
     testEntity.setUpdateCallback((entity, updateFlags) => {
       entityUpdatedCalled = true;
@@ -585,15 +522,7 @@ describe('CSP Space Entity Integration Tests', () => {
     // Create a test space and enter
     using space = await createTestSpace(csp, spaceSystem);
 
-    using realtimeEngine = await enterOnlineSpace(
-      csp,
-      spaceSystem,
-      multiplayerConnection,
-      logSystem,
-      eventBus,
-      scriptSystem,
-      space
-    );
+    using realtimeEngine = await enterOnlineSpace(csp, spaceSystem, multiplayerConnection, logSystem, eventBus, space);
 
     realtimeEngine.entityPatchRateLimitEnabled = false;
 
@@ -689,15 +618,7 @@ describe('CSP Space Entity Integration Tests', () => {
     // Create a test space and enter
     using space = await createTestSpace(csp, spaceSystem);
 
-    using realtimeEngine = await enterOnlineSpace(
-      csp,
-      spaceSystem,
-      multiplayerConnection,
-      logSystem,
-      eventBus,
-      scriptSystem,
-      space
-    );
+    using realtimeEngine = await enterOnlineSpace(csp, spaceSystem, multiplayerConnection, logSystem, eventBus, space);
 
     realtimeEngine.entityPatchRateLimitEnabled = false;
 
@@ -771,15 +692,7 @@ describe('CSP Space Entity Integration Tests', () => {
     // Create a test space and enter
     using space = await createTestSpace(csp, spaceSystem);
 
-    using realtimeEngine = await enterOnlineSpace(
-      csp,
-      spaceSystem,
-      multiplayerConnection,
-      logSystem,
-      eventBus,
-      scriptSystem,
-      space
-    );
+    using realtimeEngine = await enterOnlineSpace(csp, spaceSystem, multiplayerConnection, logSystem, eventBus, space);
 
     realtimeEngine.entityPatchRateLimitEnabled = false;
 

@@ -6,7 +6,6 @@ import type {
   MainModule,
   MultiplayerConnection,
   NetworkEventBus,
-  ScriptSystem,
   SpaceSystem,
   UserSystem
 } from 'connected-spaces-platform-bindings';
@@ -45,7 +44,6 @@ describe('CSP Conversation Integration Tests', () => {
   let spaceSystem: SpaceSystem;
   let userSystem: UserSystem;
   let logSystem: LogSystem;
-  let scriptSystem: ScriptSystem;
   let multiplayerConnection: MultiplayerConnection;
   let eventBus: NetworkEventBus;
 
@@ -73,13 +71,6 @@ describe('CSP Conversation Integration Tests', () => {
       throw new Error('Could not get LogSystem');
     } else {
       logSystem = logSystemOrNull;
-    }
-
-    let scriptSystemOrNull = systemsManager.getScriptSystem();
-    if (scriptSystemOrNull === null) {
-      throw new Error('Could not get ScriptSystem');
-    } else {
-      scriptSystem = scriptSystemOrNull;
     }
 
     let multiplayerConnectionOrNull = systemsManager.getMultiplayerConnection();
@@ -128,15 +119,7 @@ describe('CSP Conversation Integration Tests', () => {
 
     // Enter the test space
 
-    using realtimeEngine = await enterOnlineSpace(
-      csp,
-      spaceSystem,
-      multiplayerConnection,
-      logSystem,
-      eventBus,
-      scriptSystem,
-      space
-    );
+    using realtimeEngine = await enterOnlineSpace(csp, spaceSystem, multiplayerConnection, logSystem, eventBus, space);
 
     // ------ Create a conversation component ------
 
@@ -190,15 +173,7 @@ describe('CSP Conversation Integration Tests', () => {
 
     // Enter the test space
 
-    using realtimeEngine = await enterOnlineSpace(
-      csp,
-      spaceSystem,
-      multiplayerConnection,
-      logSystem,
-      eventBus,
-      scriptSystem,
-      space
-    );
+    using realtimeEngine = await enterOnlineSpace(csp, spaceSystem, multiplayerConnection, logSystem, eventBus, space);
 
     // ------ Create a conversation component and a conversation ------
 
@@ -270,15 +245,7 @@ describe('CSP Conversation Integration Tests', () => {
 
     // Enter the test space
 
-    using realtimeEngine = await enterOnlineSpace(
-      csp,
-      spaceSystem,
-      multiplayerConnection,
-      logSystem,
-      eventBus,
-      scriptSystem,
-      space
-    );
+    using realtimeEngine = await enterOnlineSpace(csp, spaceSystem, multiplayerConnection, logSystem, eventBus, space);
 
     realtimeEngine.entityPatchRateLimitEnabled = false;
 
@@ -390,15 +357,7 @@ describe('CSP Conversation Integration Tests', () => {
 
     // Enter the test space
 
-    using realtimeEngine = await enterOnlineSpace(
-      csp,
-      spaceSystem,
-      multiplayerConnection,
-      logSystem,
-      eventBus,
-      scriptSystem,
-      space
-    );
+    using realtimeEngine = await enterOnlineSpace(csp, spaceSystem, multiplayerConnection, logSystem, eventBus, space);
 
     // ------ Create a conversation component and a conversation ------
 
@@ -486,15 +445,7 @@ describe('CSP Conversation Integration Tests', () => {
 
     // Enter the test space
 
-    using realtimeEngine = await enterOnlineSpace(
-      csp,
-      spaceSystem,
-      multiplayerConnection,
-      logSystem,
-      eventBus,
-      scriptSystem,
-      space
-    );
+    using realtimeEngine = await enterOnlineSpace(csp, spaceSystem, multiplayerConnection, logSystem, eventBus, space);
 
     // ------ Create a conversation component and a conversation ------
 
