@@ -16,7 +16,6 @@ EMSCRIPTEN_BINDINGS(CSPPointerDeclarations)
     emscripten::register_type<NetworkEventBusPointer>("NetworkEventBus | null");
     emscripten::register_type<OnlineRealtimeEnginePointer>("OnlineRealtimeEngine | null");
     emscripten::register_type<LogSystemPointer>("LogSystem | null");
-    emscripten::register_type<ScriptSystemPointer>("ScriptSystem | null");
 
     emscripten::register_type<UserSystemPointer>("UserSystem | null");
     emscripten::register_type<SpaceSystemPointer>("SpaceSystem | null");
@@ -38,4 +37,5 @@ EMSCRIPTEN_BINDINGS(CSPPointerDeclarations)
 
     emscripten::register_type<EntityScriptReference>("EntityScript");
     emscripten::register_type<SystemsManagerReference>("SystemsManager");
+    emscripten::register_type<ScriptSystemReference>("ScriptSystem");
 }

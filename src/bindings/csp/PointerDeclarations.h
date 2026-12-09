@@ -14,7 +14,6 @@ EMSCRIPTEN_DECLARE_VAL_TYPE(MultiplayerConnectionPointer);
 EMSCRIPTEN_DECLARE_VAL_TYPE(NetworkEventBusPointer);
 EMSCRIPTEN_DECLARE_VAL_TYPE(OnlineRealtimeEnginePointer);
 EMSCRIPTEN_DECLARE_VAL_TYPE(LogSystemPointer);
-EMSCRIPTEN_DECLARE_VAL_TYPE(ScriptSystemPointer);
 
 EMSCRIPTEN_DECLARE_VAL_TYPE(UserSystemPointer);
 EMSCRIPTEN_DECLARE_VAL_TYPE(SpaceSystemPointer);
@@ -41,3 +40,4 @@ EMSCRIPTEN_DECLARE_VAL_TYPE(OwnedMaterialPointer);
 
 EMSCRIPTEN_DECLARE_VAL_TYPE(EntityScriptReference);
 EMSCRIPTEN_DECLARE_VAL_TYPE(SystemsManagerReference);
+EMSCRIPTEN_DECLARE_VAL_TYPE(ScriptSystemReference);

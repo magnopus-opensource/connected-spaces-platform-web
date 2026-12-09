@@ -33,7 +33,7 @@ EMSCRIPTEN_BINDINGS(CSPRealtimeEngine)
         .property("numObjects", &csp::common::IRealtimeEngine::GetNumObjects)
         .function(
             "getScriptSystem",
-            +[](const csp::common::IRealtimeEngine& self) { return bindings::utils::NonOwningVal<ScriptSystemPointer>(self.GetScriptSystem()); })
+            +[](const csp::common::IRealtimeEngine& self) { return bindings::utils::NonOwningVal<ScriptSystemReference>(&self.GetScriptSystem()); })
         .function(
             "setEntityFetchCompleteCallback(callback)",
             +[](csp::common::IRealtimeEngine& self, EntityFetchCompleteCallback callback) { self.SetEntityFetchCompleteCallback(ToNativeCallback(callback)); })
