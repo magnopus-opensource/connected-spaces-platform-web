@@ -95,8 +95,8 @@ describe('CSP Script Integrations', () => {
     using onlineRealtimeEngine = csp.OnlineRealtimeEngine.create(multiplayerConnection, logSystem, eventBus);
     using offlineRealtimeEngine = csp.OfflineRealtimeEngine.create(logSystem);
 
-    expect(onlineRealtimeEngine.getScriptSystem()).not.toBeNull();
-    expect(offlineRealtimeEngine.getScriptSystem()).not.toBeNull();
+    expect(onlineRealtimeEngine.getScriptSystem()).toBeInstanceOf(csp.ScriptSystem);
+    expect(offlineRealtimeEngine.getScriptSystem()).toBeInstanceOf(csp.ScriptSystem);
   });
 
   it('Run Script', async () => {
