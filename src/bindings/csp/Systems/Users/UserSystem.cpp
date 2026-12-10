@@ -150,14 +150,5 @@ EMSCRIPTEN_BINDINGS(CSPUserSystem)
             "resendVerificationEmail(email, redirectUrl)",
             +[](csp::systems::UserSystem& self, const csp::common::String& email, const csp::common::Optional<csp::common::String>& redirectUrl) {
                 return Promisify<PromiseOfNullResult>([&](emscripten::val cb) { self.ResendVerificationEmail(email, redirectUrl, ToNativeCallback(cb.as<NullResultCallback>())); });
-            })
-        .function(
-            "getCustomerPortalUrl(userId)",
-            +[](csp::systems::UserSystem& self, const csp::common::String& userId) {
-                return Promisify<PromiseOfStringResult>([&](emscripten::val cb) { self.GetCustomerPortalUrl(userId, ToNativeCallback(cb.as<StringResultCallback>())); });
-            })
-        .function(
-            "getCheckoutSessionUrl(tierName)", +[](csp::systems::UserSystem& self, const csp::common::String& tierName) {
-                return Promisify<PromiseOfStringResult>([&](emscripten::val cb) { self.GetCheckoutSessionUrl(tierName, ToNativeCallback(cb.as<StringResultCallback>())); });
             });
 }
