@@ -64,3 +64,6 @@ node_modules/
 
 .claude
 ConanPresets.json
+
+# Build output folder
+CSP-WASM-Bindings
