@@ -47,7 +47,10 @@ This pin is also the CSP version the package reports to consumers (`cspVersion` 
 
 ### Make any additional bindings updates (optional)
 
-While the breaking changes in the CSP release will have been accounted for by the CSP team in the `csp-development` branch, there may be other changes in the release that we want to update the bindings for.
+While the breaking changes in the CSP release will have been accounted for by the CSP team in the `csp-development` branch, there may be other changes in the release that we want to update the bindings for, such as new APIs or types. These need to be explicitly added to the bindings.
+
+> [!WARNING]
+> The bindings are not updated automatically from the CSP API. If you wish for any new CSP APIs to appear in the bindings, you must add them. See [./Bindings-Author-Guide.md](Bindings-Author-Guide.md) for how to do that.
 
 > [!NOTE]
 > This part is optional. In particular, we don't necessarily need to bind all the new CSP APIs that are added in a release if there is no immediate plan to use them.
