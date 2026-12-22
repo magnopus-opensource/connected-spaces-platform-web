@@ -8,12 +8,15 @@ import type {
   UserSystem
 } from 'connected-spaces-platform-bindings';
 import {
+  createTestSpace,
+  enterOnlineSpace,
   generatedTestAccountPassword,
   generateTestSpaceName,
   initCsp,
   loginTestUser,
   makeTestUser,
-  registerLogSystemCallback
+  registerLogSystemCallback,
+  until
 } from '../testUtils';
 
 describe('CSP Space Integration Tests', () => {
@@ -248,5 +251,118 @@ describe('CSP Space Integration Tests', () => {
     // Clean up by deleting the created space
     using spaceDeletionResult = await spaceSystem.deleteSpace(space.id);
     expect(spaceDeletionResult.resultCode).toBe(csp.EResultCode.Success);
+  });
+
+  it('Precache a space, and transition to it and back', async () => {
+    using userProfile = await makeTestUser(userSystem);
+    await loginTestUser(csp, userSystem, multiplayerConnection, userProfile.email);
+
+    using spaceA = await createTestSpace(csp, spaceSystem);
+    using spaceB = await createTestSpace(csp, spaceSystem);
+
+    const transform = {
+      position: { x: 1, y: 2, z: 3 },
+      rotation: { x: 0, y: 0, z: 0, w: 1 },
+      scale: { x: 1, y: 1, z: 1 }
+    };
+
+    // Put an entity in space B, then leave
+    {
+      using engine = await enterOnlineSpace(csp, spaceSystem, multiplayerConnection, logSystem, eventBus, spaceB);
+      using entity = await engine.createEntity('EntityB', transform);
+      expect(entity).not.toBeNull();
+
+      using exitResult = await spaceSystem.exitSpace();
+      expect(exitResult.resultCode).toBe(csp.EResultCode.Success);
+    }
+
+    // Enter space A. The current space must have finished fetching before a transition is allowed.
+    using engineA = csp.OnlineRealtimeEngine.create(multiplayerConnection, logSystem, eventBus);
+    let fetchesA = 0;
+    engineA.setEntityFetchCompleteCallback(() => {
+      fetchesA++;
+    });
+
+    using enterResult = await spaceSystem.enterSpace(spaceA.id, engineA);
+    expect(enterResult.resultCode).toBe(csp.EResultCode.Success);
+    await until(() => fetchesA === 1);
+
+    using entityA = await engineA.createEntity('EntityA', transform);
+    expect(entityA).not.toBeNull();
+    expect(engineA.isPrecached).toBe(false);
+
+    // ------ Precache space B whilst in space A ------
+
+    using engineB = csp.OnlineRealtimeEngine.create(multiplayerConnection, logSystem, eventBus);
+    let fetchesB = 0;
+    const createdInB: string[] = [];
+    engineB.setEntityFetchCompleteCallback(() => {
+      fetchesB++;
+    });
+    engineB.setRemoteEntityCreatedCallback((entity) => {
+      createdInB.push(entity?.getName() ?? '');
+    });
+
+    // Can't transition to an engine that hasn't been precached
+    await expect(spaceSystem.transitionToSpace(spaceB.id, engineB)).rejects.toMatchObject({
+      resultCode: csp.EResultCode.Failed
+    });
+
+    using precacheResult = await spaceSystem.precacheSpace(spaceB.id, engineB);
+    expect(precacheResult.resultCode).toBe(csp.EResultCode.Success);
+
+    expect(engineB.isPrecached).toBe(true);
+    expect(engineB.numEntities).toBe(1);
+    expect(engineB.findSpaceEntity('EntityB')).not.toBeNull();
+    expect(createdInB).toEqual(['EntityB']);
+    expect(fetchesB).toBe(0);
+
+    // Still in space A
+    {
+      using currentSpace = spaceSystem.getCurrentSpace();
+      expect(currentSpace.id).toBe(spaceA.id);
+    }
+
+    // ------ Transition to space B ------
+
+    using toBResult = await spaceSystem.transitionToSpace(spaceB.id, engineB);
+    expect(toBResult.resultCode).toBe(csp.EResultCode.Success);
+    await until(() => fetchesB === 1);
+
+    {
+      using currentSpace = spaceSystem.getCurrentSpace();
+      expect(currentSpace.id).toBe(spaceB.id);
+    }
+
+    expect(engineB.isPrecached).toBe(false);
+    expect(createdInB).toEqual(['EntityB']); // Not created again
+
+    // Space A can still be rendered
+    expect(engineA.isPrecached).toBe(true);
+    expect(engineA.findSpaceEntity('EntityA')).not.toBeNull();
+
+    // ------ Transition back to space A ------
+
+    using toAResult = await spaceSystem.transitionToSpace(spaceA.id, engineA);
+    expect(toAResult.resultCode).toBe(csp.EResultCode.Success);
+    await until(() => fetchesA === 2);
+
+    {
+      using currentSpace = spaceSystem.getCurrentSpace();
+      expect(currentSpace.id).toBe(spaceA.id);
+    }
+
+    expect(engineA.isPrecached).toBe(false);
+    expect(engineA.findSpaceEntity('EntityA')).not.toBeNull();
+    expect(engineB.isPrecached).toBe(true);
+
+    // Clean up
+    using exitResult = await spaceSystem.exitSpace();
+    expect(exitResult.resultCode).toBe(csp.EResultCode.Success);
+
+    using deleteAResult = await spaceSystem.deleteSpace(spaceA.id);
+    expect(deleteAResult.resultCode).toBe(csp.EResultCode.Success);
+    using deleteBResult = await spaceSystem.deleteSpace(spaceB.id);
+    expect(deleteBResult.resultCode).toBe(csp.EResultCode.Success);
   });
 });

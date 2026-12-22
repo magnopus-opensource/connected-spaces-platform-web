@@ -11,6 +11,7 @@
 #include "CSP/Common/Map.h"
 #include "CSP/Common/Optional.h"
 #include "CSP/Common/String.h"
+#include "CSP/Multiplayer/OnlineRealtimeEngine.h"
 #include "CSP/Systems/Assets/Asset.h"
 #include "CSP/Systems/Spaces/Site.h"
 #include "CSP/Systems/Spaces/Space.h"
@@ -33,6 +34,19 @@ EMSCRIPTEN_BINDINGS(CSPSpaceSystem)
             "enterSpace(spaceId, realtimeEngine)",
             +[](csp::systems::SpaceSystem& self, const csp::common::String& spaceId, csp::common::IRealtimeEngine* realtimeEngine) {
                 return Promisify<PromiseOfSpaceResult>([&](emscripten::val cb) { self.EnterSpace(spaceId, realtimeEngine, ToNativeCallback(cb.as<SpaceResultCallback>())); });
+            },
+            emscripten::allow_raw_pointers())
+        .function(
+            "precacheSpace(spaceId, realtimeEngine)",
+            +[](csp::systems::SpaceSystem& self, const csp::common::String& spaceId, csp::multiplayer::OnlineRealtimeEngine* realtimeEngine) {
+                return Promisify<PromiseOfNullResult>([&](emscripten::val cb) { self.PrecacheSpace(spaceId, realtimeEngine, ToNativeCallback(cb.as<NullResultCallback>())); });
+            },
+            emscripten::allow_raw_pointers())
+        .function(
+            "transitionToSpace(spaceId, realtimeEngine)",
+            +[](csp::systems::SpaceSystem& self, const csp::common::String& spaceId, csp::multiplayer::OnlineRealtimeEngine* realtimeEngine) {
+                return Promisify<PromiseOfSpaceResult>(
+                    [&](emscripten::val cb) { self.TransitionToSpace(spaceId, realtimeEngine, ToNativeCallback(cb.as<SpaceResultCallback>())); });
             },
             emscripten::allow_raw_pointers())
         .function(

@@ -31,6 +31,7 @@ EMSCRIPTEN_BINDINGS(CSPOnlineRealtimeEngine)
             },
             emscripten::allow_raw_pointers(), emscripten::nonnull<emscripten::ret_val>())
         .property("isLeaderElectionEnabled", &csp::multiplayer::OnlineRealtimeEngine::IsLeaderElectionEnabled)
+        .property("isPrecached", &csp::multiplayer::OnlineRealtimeEngine::IsPrecached)
         .property("leaderId", &csp::multiplayer::OnlineRealtimeEngine::GetLeaderId)
         .property("entityPatchRateLimitEnabled", &csp::multiplayer::OnlineRealtimeEngine::GetEntityPatchRateLimitEnabled,
             &csp::multiplayer::OnlineRealtimeEngine::SetEntityPatchRateLimitEnabled)
