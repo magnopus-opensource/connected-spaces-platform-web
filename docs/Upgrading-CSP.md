@@ -47,7 +47,10 @@ This pin is also the CSP version the package reports to consumers (`cspVersion` 
 
 ### Make any additional bindings updates (optional)
 
-While the breaking changes in the CSP release will have been accounted for by the CSP team in the `csp-development` branch, there may be other changes in the release that we want to update the bindings for.
+While the breaking changes in the CSP release will have been accounted for by the CSP team in the `csp-development` branch, there may be other changes in the release that we want to update the bindings for, such as new APIs or types. These need to be explicitly added to the bindings.
+
+> [!WARNING]
+> The bindings are not updated automatically from the CSP API. If you wish for any new CSP APIs to appear in the bindings, you must add them. See [./Bindings-Author-Guide.md](Bindings-Author-Guide.md) for how to do that.
 
 > [!NOTE]
 > This part is optional. In particular, we don't necessarily need to bind all the new CSP APIs that are added in a release if there is no immediate plan to use them.
@@ -60,4 +63,4 @@ Next, create a PR to merge the upgrade branch into `main`.
 
 Once the PR is merged, we can create a new release of the web bindings and publish the NPM package.
 
-To do this run the [Make Release](https://github.com/magnopus-opensource/connected-spaces-platform-web/actions/workflows/make-release.yml) GitHub actions workflow. Follow the same pattern as previous releases for the release tag and name.
+To do this run the [Make Release](https://github.com/magnopus-opensource/connected-spaces-platform-web/actions/workflows/make-release.yml) GitHub actions workflow. Enter the new version as plain semver with no leading `v` (e.g. `1.0.0`). It is used as the release tag, the release name and the npm package version.
