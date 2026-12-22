@@ -24,6 +24,7 @@ EMSCRIPTEN_BINDINGS(CSPCinematicCameraSpaceComponent)
         .value("ThirdPartyComponentRef", csp::multiplayer::CinematicCameraPropertyKeys::ThirdPartyComponentRef)
         .value("FocusDistance", csp::multiplayer::CinematicCameraPropertyKeys::FocusDistance)
         .value("DepthOfFieldEnabled", csp::multiplayer::CinematicCameraPropertyKeys::DepthOfFieldEnabled)
+        .value("IsVisible", csp::multiplayer::CinematicCameraPropertyKeys::IsVisible)
         .value("Num", csp::multiplayer::CinematicCameraPropertyKeys::Num);
 
     emscripten::class_<csp::multiplayer::CinematicCameraSpaceComponent, emscripten::base<csp::multiplayer::ComponentBase>>("CinematicCameraSpaceComponent")
@@ -44,5 +45,6 @@ EMSCRIPTEN_BINDINGS(CSPCinematicCameraSpaceComponent)
         .property("isViewerCamera", &csp::multiplayer::CinematicCameraSpaceComponent::GetIsViewerCamera, &csp::multiplayer::CinematicCameraSpaceComponent::SetIsViewerCamera)
         .property("isEnabled", &csp::multiplayer::CinematicCameraSpaceComponent::GetIsEnabled, &csp::multiplayer::CinematicCameraSpaceComponent::SetIsEnabled)
         .property("thirdPartyComponentRef", &csp::multiplayer::CinematicCameraSpaceComponent::GetThirdPartyComponentRef,
-            &csp::multiplayer::CinematicCameraSpaceComponent::SetThirdPartyComponentRef);
+          &csp::multiplayer::CinematicCameraSpaceComponent::SetThirdPartyComponentRef)
+        .property("isVisible", &csp::multiplayer::CinematicCameraSpaceComponent::GetIsVisible, &csp::multiplayer::CinematicCameraSpaceComponent::SetIsVisible);
 }
